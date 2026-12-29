@@ -1,4 +1,4 @@
-![FinTrack logo](docs/screenshots/logo.png)
+![FinTrack logo](docs/screenshot/logo%20%281%29.png)
 
 # FinTrack
 
@@ -17,7 +17,7 @@ A full-stack personal finance tracker built with the MERN stack. Track income an
 
 ## Preview
 
-![FinTrack preview — Dashboard, Income overview, and Expenses](docs/screenshots/preview.png)
+![FinTrack preview — Dashboard, Income overview, and Expenses](docs/screenshot/preview.png)
 
 | | |
 |---|---|
