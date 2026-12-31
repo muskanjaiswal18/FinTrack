@@ -32,9 +32,9 @@ const GaugeCard = ({
     : colorInfo.text || "text-gray-800";
   const percentColor = isNegative ? "text-red-500" : "text-gray-500";
 
-  const formattedValue = `${isNegative ? "-" : ""}$${Math.round(
+  const formattedValue = `${isNegative ? "-" : ""}₹${Math.round(
     absValue,
-  ).toLocaleString()}`;
+  ).toLocaleString("en-IN")}`;
 
   // The main value text was fixed at text-2xl regardless of how many
   // digits it had, so large amounts (e.g. $31,304,000) overflowed past
