@@ -1,6 +1,3 @@
-Ye raha `Helpers.jsx` ka poora code. `frontend/src/components/Helpers.jsx` kholo, Cmd+A karke ye paste karo aur save karo:
-
-```jsx
 export const getTimeFrameRange = (timeFrame) => {
   const now = new Date();
   const start = new Date(now);
@@ -205,5 +202,3 @@ export const generateChartPoints = (timeFrame) => {
 
   return points;
 };
-//helper functions to help in filtering
-```
