@@ -1,4 +1,4 @@
-![FinTrack logo](docs/screenshots/logo.png)
+![FinTrack logo](docs/screenshot/logo.png)
 
 # FinTrack
 
@@ -17,7 +17,7 @@ A full-stack personal finance tracker built with the MERN stack. Track income an
 
 ## Preview
 
-![FinTrack preview — Dashboard, Income overview, and Expenses](docs/screenshots/preview.png)
+![FinTrack preview — Dashboard, Income overview, and Expenses](docs/screenshot/preview.png)
 
 | | |
 |---|---|
@@ -239,7 +239,6 @@ Content-Type: application/json
 
 ## Notes
 
-- Timezone handling: dates are normalized to the client's local day when filtering "Today" / "This Week" etc., to avoid UTC-offset day-boundary mismatches.
 - `xlsx` export writes to an in-memory buffer per request (not a shared file) so concurrent downloads don't collide.
 
 ---

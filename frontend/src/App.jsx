@@ -48,7 +48,7 @@ const ScrollToTop = () => {
 
 const App = () => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+  const [, setToken] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();

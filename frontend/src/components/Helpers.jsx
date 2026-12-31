@@ -1,3 +1,6 @@
+Ye raha `Helpers.jsx` ka poora code. `frontend/src/components/Helpers.jsx` kholo, Cmd+A karke ye paste karo aur save karo:
+
+```jsx
 export const getTimeFrameRange = (timeFrame) => {
   const now = new Date();
   const start = new Date(now);
@@ -159,7 +162,6 @@ export const generateChartPoints = (timeFrame) => {
       });
     }
   } else if (timeFrame === "monthly") {
-    const start = new Date(now.getFullYear(), now.getMonth(), 1);
     const daysInMonth = new Date(
       now.getFullYear(),
       now.getMonth() + 1,
@@ -185,7 +187,6 @@ export const generateChartPoints = (timeFrame) => {
     }
   } else {
     // fallback -> monthly
-    const start = new Date(now.getFullYear(), now.getMonth(), 1);
     const daysInMonth = new Date(
       now.getFullYear(),
       now.getMonth() + 1,
@@ -205,3 +206,4 @@ export const generateChartPoints = (timeFrame) => {
   return points;
 };
 //helper functions to help in filtering
+```

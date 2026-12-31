@@ -66,7 +66,7 @@ function toIsoWithClientTime(dateValue) {
 
   try {
     return new Date(dateValue).toISOString();
-  } catch (err) {
+  } catch {
     return new Date().toISOString();
   }
 }

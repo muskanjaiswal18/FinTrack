@@ -87,3 +87,6 @@ coverage/
 # ==============================
 *.bak
 *.orig
+
+# Exported files
+*.xlsx
