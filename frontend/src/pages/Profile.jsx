@@ -117,7 +117,7 @@ const Profile = ({onUpdateProfile, onLogout }) => {
           setUser(userData);
           setTempUser(userData);
         }
-      } catch (err) {
+      } catch {
         toast.error("Failed to load user data");
       }
     };

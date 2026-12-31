@@ -53,7 +53,7 @@ function toIsoWithClientTime(dateValue) {
   // Already a datetime or ISO-like string
   try {
     return new Date(dateValue).toISOString();
-  } catch (err) {
+  } catch {
     return new Date().toISOString();
   }
 }
@@ -331,7 +331,7 @@ const ExpensePage = () => {
         category: "Food",
       });
       setShowModal(false);
-    } catch (err) {
+    } catch {
       // Error handled in handleApiRequest
     }
   };
@@ -350,7 +350,7 @@ const ExpensePage = () => {
 
       await handleApiRequest("put", `/expense/update/${editingId}`, payload);
       setEditingId(null);
-    } catch (err) {
+    } catch {
       // Error handled in handleApiRequest
     }
   };
