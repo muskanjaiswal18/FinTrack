@@ -1,11 +1,14 @@
 import express from 'express';
-import { getCurrentUser, loginUser, registerUser, updatePassword, updateProfile } from '../controllers/userController.js';
+import { getCurrentUser, loginUser, registerUser, updatePassword, updateProfile, verifyOtp } from '../controllers/userController.js';
 import authMiddleware from '../middleware/auth.js';
+
+import { limiter } from '../middleware/rateLimit.js';
 
 const userRouter = express.Router();
 
-userRouter.post("/register", registerUser);
-userRouter.post("/login", loginUser);
+userRouter.post("/register", limiter(), registerUser);
+userRouter.post("/verify-otp", limiter(), verifyOtp);
+userRouter.post("/login", limiter(), loginUser);
 
 // protected Routes
 userRouter.get("/me", authMiddleware, getCurrentUser);

@@ -7,6 +7,8 @@ import { API_URL } from "../config";
 
 const Signup = ({ onSignup }) => {
   const [name, setName] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -65,11 +67,15 @@ const Signup = ({ onSignup }) => {
     setIsLoading(true);
     try {
       const res = await axios.post(
-        `${API_URL}/api/user/register`,
-        { name, email, password },
+        `${API_URL}/api/user/${otpSent ? "verify-otp" : "register"}`,
+        otpSent ? { email, otp } : { name, email, password },
         { headers: { "Content-Type": "application/json" } },
       );
       const data = res.data || {};
+      if (!otpSent) {
+        setOtpSent(true); // step 2: ask for the OTP
+        return;
+      }
       const token = data.token ?? null;
       let profile = data.user ?? null;
       if (!profile) {
@@ -177,7 +183,10 @@ const Signup = ({ onSignup }) => {
                   type="email"
                   id="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setOtpSent(false);
+                  }}
                   className={`${signupStyles.input} ${
                     errors.email ? "border-red-300" : "border-gray-200"
                   }`}
@@ -240,6 +249,20 @@ const Signup = ({ onSignup }) => {
                 Remember Me
               </label>
             </div>
+
+            {otpSent && (
+              <div className="mb-6">
+                <label htmlFor="otp">Enter the OTP sent to your email</label>
+                <input
+                  id="otp"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value.trim())}
+                  className="w-full mt-2 p-3 border border-gray-200 rounded-xl"
+                />
+              </div>
+            )}
 
             <button
               type="submit"

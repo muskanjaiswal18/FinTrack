@@ -2,6 +2,9 @@ import User from '../models/userModel.js';
 import validator from 'validator';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { randomInt } from 'node:crypto';
+import PendingUser from '../models/pendingUserModel.js';
+import { sendOtp } from '../utils/sendOtp.js';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const TOKEN_EXPIRES = '24h';
@@ -12,7 +15,7 @@ const createToken = (userId) =>
 // REGISTER A USER
 export async function registerUser(req, res) {
     const { name, email, password } = req.body;
-    if (!name || !email || !password) {
+    if (![name, email, password].every((v) => typeof v === 'string' && v)) {
         return res.status(400).json({
             success: false,
             message: "All fields are required."
@@ -39,22 +42,57 @@ export async function registerUser(req, res) {
             });
         }
 
-        const hashed = await bcrypt.hash(password, 10);
-        const user = await User.create({ name, email, password: hashed });
-        const token = createToken(user._id);
+        const old = await PendingUser.findOne({ email });
+        if (old && Date.now() - old.sentAt < 60000) {
+            return res.status(429).json({ success: false, message: "Wait a minute before asking for a new OTP." });
+        }
+
+        const otp = String(randomInt(100000, 1000000));
+        await sendOtp(email, otp);
+        await PendingUser.findOneAndUpdate({ email }, {
+            name,
+            password: await bcrypt.hash(password, 10),
+            otpHash: await bcrypt.hash(otp, 10),
+            attempts: 0,
+            sentAt: new Date(),
+            expiresAt: new Date(Date.now() + 10 * 60 * 1000)
+        }, { upsert: true });
+        res.json({ success: true, message: "OTP sent to your email." });
+    }
+
+    catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, message: "Server Error" });
+    }
+}
+
+// check the OTP, then create the account
+export async function verifyOtp(req, res) {
+    const { email, otp } = req.body;
+    const fail = (message) => res.status(400).json({ success: false, message });
+    if (typeof email !== 'string' || typeof otp !== 'string') return fail("Email and OTP are required.");
+
+    try {
+        // count the attempt first, so parallel requests cannot skip the limit
+        const pending = await PendingUser.findOneAndUpdate(
+            { email, expiresAt: { $gt: new Date() }, attempts: { $lt: 5 } },
+            { $inc: { attempts: 1 } }
+        );
+        if (!pending) return fail("OTP expired or too many attempts. Request a new one.");
+        if (!(await bcrypt.compare(otp, pending.otpHash))) return fail("Wrong OTP");
+
+        const user = await User.create({ name: pending.name, email, password: pending.password });
+        await pending.deleteOne();
         res.status(201).json({
             success: true,
-            token,
+            token: createToken(user._id),
             user: { id: user._id, name: user.name, email: user.email }
         });
     }
 
     catch (err) {
         console.error(err);
-        res.status(500).json({
-            success: false,
-            message: "Server Error"
-        });
+        res.status(500).json({ success: false, message: "Server Error" });
     }
 }
 

@@ -30,5 +30,8 @@ const incomeSchema = new mongoose.Schema({
     timestamps: true
 });
 
+// speeds up "this user's records, newest first"
+incomeSchema.index({ userId: 1, date: -1 });
+
 const incomeModel = mongoose.models.income || mongoose.model("income", incomeSchema);
 export default incomeModel;
