@@ -49,8 +49,12 @@ export async function addExpense(req, res) {
 // to all expense
 export async function getAllExpense(req, res) {
     const userId = req.user._id;
+    // optional: ?page=2&limit=20 (without limit, everything is returned)
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 0, 0), 100);
+    const skip = (Math.max(parseInt(req.query.page) || 1, 1) - 1) * limit;
     try {
-        const expense = await expenseModel.find({ userId }).sort({ date: -1 });
+        const expense = await expenseModel.find({ userId }).sort({ date: -1 })
+            .skip(skip).limit(limit);
         res.json(expense);
     }
 

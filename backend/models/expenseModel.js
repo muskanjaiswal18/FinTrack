@@ -30,5 +30,8 @@ const expenseSchema = new mongoose.Schema({
     timestamps: true
 });
 
+// speeds up "this user's records, newest first"
+expenseSchema.index({ userId: 1, date: -1 });
+
 const expenseModel = mongoose.models.expense || mongoose.model("expense", expenseSchema);
 export default expenseModel;

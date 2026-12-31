@@ -17,8 +17,13 @@ export async function getDashboardOverview(req, res) {
             date: { $gte: startOfMonth, $lte: now },
         }).lean();
 
-        const monthlyIncome = incomes.reduce((acc, cur) => acc + Number(cur.amount || 0), 0);
-        const monthlyExpense = expenses.reduce((acc, cur) => acc + Number(cur.amount || 0), 0);
+        // let MongoDB do the adding
+        const match = { $match: { userId, date: { $gte: startOfMonth, $lte: now } } };
+        const [incomeTotal] = await incomeModel.aggregate([match, { $group: { _id: null, total: { $sum: "$amount" } } }]);
+        const byCategory = await expenseModel.aggregate([match, { $group: { _id: "$category", total: { $sum: "$amount" } } }]);
+
+        const monthlyIncome = incomeTotal?.total || 0;
+        const monthlyExpense = byCategory.reduce((acc, c) => acc + c.total, 0);
         const savings = monthlyIncome - monthlyExpense;
         const savingsRate = monthlyIncome === 0 ? 0 : Math.round((savings / monthlyIncome) * 100);
 
@@ -27,11 +32,7 @@ export async function getDashboardOverview(req, res) {
             ...expenses.map((e) => ({ ...e, type: "expense" })),
         ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-        const spendByCategory = {};
-        for (const exp of expenses) {
-            const cat = exp.category || "Other";
-            spendByCategory[cat] = (spendByCategory[cat] || 0) + Number(exp.amount || 0);
-        }
+        const spendByCategory = Object.fromEntries(byCategory.map((c) => [c._id || "Other", c.total]));
 
         const expenseDistribution = Object.entries(spendByCategory).map(([category, amount]) => ({
             category,
