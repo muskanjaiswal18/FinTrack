@@ -56,7 +56,7 @@ const AddTransactionModal = ({
   // clock.
   const pad = (n) => String(n).padStart(2, "0");
   const currentDate = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-  const minDate = `${currentYear}-01-01`;
+  const minDate = `${currentYear - 1}-01-01`;
 
   const colorClass = modalStyles.colorClasses[color];
 
