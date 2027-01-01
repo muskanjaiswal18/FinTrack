@@ -11,26 +11,26 @@ import {
 
 export const GAUGE_COLORS = {
   Income: { 
-    gradientStart: '#0d9488',
-    gradientEnd: '#0f766e',
+    gradientStart: '#34d399',
+    gradientEnd: '#059669',
     text: 'text-teal-600',
     bg: 'bg-teal-100'
   },
   Spent: { 
-    gradientStart: '#f97316',
-    gradientEnd: '#ea580c',
+    gradientStart: '#fbbf24',
+    gradientEnd: '#f97316',
     text: 'text-orange-600',
     bg: 'bg-orange-100'
   },
   Savings: { 
-    gradientStart: '#0891b2',
-    gradientEnd: '#0e7490',
+    gradientStart: '#38bdf8',
+    gradientEnd: '#3b82f6',
     text: 'text-cyan-600',
     bg: 'bg-cyan-100'
   }
 };
 
-export const COLORS = ['#0d9488', '#0f766e', '#0891b2', '#0e7490', '#f97316', '#ea580c', '#14b8a6'];
+export const COLORS = ['#10b981', '#f97316', '#3b82f6', '#a855f7', '#ec4899', '#eab308', '#14b8a6'];
 
 export const INCOME_COLORS = [
   '#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5'
