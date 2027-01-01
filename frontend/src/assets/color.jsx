@@ -30,7 +30,7 @@ export const GAUGE_COLORS = {
   }
 };
 
-export const COLORS = ['#ea580c', '#fb923c', '#c2410c', '#fdba74', '#f97316', '#9a3412', '#fed7aa'];
+export const COLORS = ['#dc2626', '#ff7a00', '#991b1b', '#ff9f1c', '#ef4444', '#c2410c', '#ff5a1f'];
 
 export const INCOME_COLORS = [
   '#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5'
