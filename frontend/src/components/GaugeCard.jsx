@@ -102,7 +102,7 @@ const GaugeCard = ({
               fontSize={fontSizePx}
               textLength={needsCompression ? availableTextWidth : undefined}
               lengthAdjust="spacingAndGlyphs"
-              fill="currentColor" className={`font-bold ${textColor}`}
+              fill="currentColor" fill="currentColor" className={`font-bold ${textColor}`}
             >
               {formattedValue}
             </text>
