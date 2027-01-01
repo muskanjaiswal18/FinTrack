@@ -30,7 +30,6 @@ const GaugeCard = ({
   const textColor = isNegative
     ? "text-red-600"
     : colorInfo.text || "text-gray-800";
-  const percentColor = isNegative ? "text-red-500" : "text-gray-500";
 
   const formattedValue = `${isNegative ? "-" : ""}₹${Math.round(
     absValue,
@@ -103,7 +102,7 @@ const GaugeCard = ({
               fontSize={fontSizePx}
               textLength={needsCompression ? availableTextWidth : undefined}
               lengthAdjust="spacingAndGlyphs"
-              className={`font-bold ${textColor}`}
+              fill="currentColor" className={`font-bold ${textColor}`}
             >
               {formattedValue}
             </text>
@@ -112,7 +111,7 @@ const GaugeCard = ({
               y="65%"
               textAnchor="middle"
               dominantBaseline="middle"
-              className={`text-sm ${percentColor}`}
+              fill="currentColor" className={`text-sm ${textColor}`}
             >
               {Math.round(percentage)}%
             </text>
