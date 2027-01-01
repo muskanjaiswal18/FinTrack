@@ -11,8 +11,8 @@ import {
 
 export const GAUGE_COLORS = {
   Income: { 
-    gradientStart: '#10776f',
-    gradientEnd: '#0e766e',
+    gradientStart: '#11696a',
+    gradientEnd: '#0f585a',
     text: 'text-teal-600',
     bg: 'bg-teal-100'
   },
