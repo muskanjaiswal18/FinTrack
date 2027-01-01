@@ -11,20 +11,20 @@ import {
 
 export const GAUGE_COLORS = {
   Income: { 
-    gradientStart: '#0d9488',
-    gradientEnd: '#0f766e',
+    gradientStart: '#11696a',
+    gradientEnd: '#0f585a',
     text: 'text-teal-600',
     bg: 'bg-teal-100'
   },
   Spent: { 
-    gradientStart: '#f97316',
-    gradientEnd: '#ea580c',
+    gradientStart: '#f46a12',
+    gradientEnd: '#e55c05',
     text: 'text-orange-600',
     bg: 'bg-orange-100'
   },
   Savings: { 
-    gradientStart: '#0891b2',
-    gradientEnd: '#0e7490',
+    gradientStart: '#0a819f',
+    gradientEnd: '#086a84',
     text: 'text-cyan-600',
     bg: 'bg-cyan-100'
   }

@@ -57,3 +57,18 @@
     font-weight: 400;
     font-style: normal;
 }
+@theme {
+  --color-teal-400: #17797a;
+  --color-teal-500: #11696a;
+  --color-teal-600: #0f585a;
+  --color-teal-700: #0b4648;
+  --color-cyan-500: #0a819f;
+  --color-cyan-600: #0a819f;
+  --color-cyan-700: #086a84;
+  --color-orange-500: #f46a12;
+  --color-orange-600: #e55c05;
+  --color-orange-700: #c24e04;
+  --color-gray-400: #4b5563;
+  --color-gray-500: #374151;
+  --color-gray-600: #1f2937;
+}
