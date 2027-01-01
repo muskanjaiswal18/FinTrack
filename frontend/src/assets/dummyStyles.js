@@ -70,11 +70,11 @@ export const dashboardStyles = {
   // Transaction item styles
   transactionList: "space-y-3",
   incomeTransactionItem: "flex items-center px-2 mx-2 my-2 md:p-4 md:mx-2 lg:px-3 justify-between p-3 bg-green-50 rounded-lg",
-  expenseTransactionItem: "flex items-center justify-between mx-1 p-3 lg:p-3 md:p-4 md:mx-2 bg-orange-50 rounded-lg",
+  expenseTransactionItem: "flex items-center justify-between mx-1 p-3 lg:p-3 md:p-4 md:mx-2 bg-orange-100 rounded-lg",
   
   // Transaction icon container
   incomeIconContainer: "p-2 bg-green-100 rounded-lg",
-  expenseIconContainer: "p-2 bg-orange-100 rounded-lg",
+  expenseIconContainer: "p-2 bg-orange-200 text-orange-700 rounded-lg",
   
   // Transaction content
   transactionContent: "flex items-center lg:gap-3 md:gap-3 gap-1",
@@ -82,7 +82,7 @@ export const dashboardStyles = {
   transactionCategory: "text-sm text-gray-500",
   transactionAmount: "text-right",
   incomeAmount: "font-bold text-green-600",
-  expenseAmount: "font-bold text-orange-600",
+  expenseAmount: "font-bold text-orange-700",
   transactionDate: "text-sm text-gray-500",
   
   // Empty state styles
